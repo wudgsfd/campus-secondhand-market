@@ -1,0 +1,44 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: secondhand-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/secondhand_trade?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false&rewriteBatchedStatements=true
+    username: root
+    password: root
+    hikari:
+      pool-name: SecondhandHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+# 自定义 JWT 配置（无状态，不依赖 Redis）
+jwt:
+  secret: secondhand-trade-secret-key-please-change-in-production-0123456789
+  # 过期时间（秒）：24 小时
+  expire: 86400
+
+# 上传文件本地存储目录（相对工程目录，预留 OSS 扩展点）
+file:
+  upload-dir: ./uploads
+
+logging:
+  level:
+    com.school.secondhand: debug
